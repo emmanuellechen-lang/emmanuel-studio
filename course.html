@@ -269,7 +269,7 @@ footer{background:#2F2A2B}
 <section class="band red" id="teacher"><div class="wrap">
   <h2>講師親身走過這條路</h2>
   <div class="tch">
-    <img src="th/freya.jpg" alt="Freya 老師" width="300" height="300">
+    <img src="freya.jpg" alt="Freya 老師" width="300" height="300">
     <div>
       <h3>Freya 老師（陳美維）</h3>
       <ul class="creds">
@@ -429,7 +429,7 @@ $("facts").innerHTML = [
 $("hours").textContent = COURSE.hours;
 { const cdDays = Math.ceil((D("2027-02-01") - now) / 864e5); $("cd").textContent = cdDays > 0 ? cdDays + " 天" : "已上路"; }
 const TH = {"DgxkiNLRjbk":"ama","jXHklsCMKCg":"horus","v9kxfdEj-18":"control","NG36-dar-7w":"shufei","KmdaIUmMwxE":"gonggong","38mjXVzw3gM":"ai","tWP5KmquWWg":"buddha","0Vwtc0Lw6B4":"jesus"};
-const vcard = ([id,type,title,stat]) => `<a class="vcard" href="https://www.youtube.com/watch?v=${id}" style="text-decoration:none;color:inherit"><span class="vbox" aria-hidden="true"><img loading="lazy" src="th/${TH[id]}.jpg" alt=""><span class="pl"></span></span><span class="vmeta" style="display:block"><b>${esc(type)}</b><h3>${esc(title)}</h3><p>${esc(stat)}</p><span style="font-size:13px;color:var(--rec);font-weight:700">→ 點一下，到 YouTube 觀看</span></span></a>`;
+const vcard = ([id,type,title,stat]) => `<a class="vcard" href="https://www.youtube.com/watch?v=${id}" style="text-decoration:none;color:inherit"><span class="vbox" aria-hidden="true"><img loading="lazy" src="${TH[id]}.jpg" alt=""><span class="pl"></span></span><span class="vmeta" style="display:block"><b>${esc(type)}</b><h3>${esc(title)}</h3><p>${esc(stat)}</p><span style="font-size:13px;color:var(--rec);font-weight:700">→ 點一下，到 YouTube 觀看</span></span></a>`;
 $("vShorts").innerHTML = [
   ["DgxkiNLRjbk","不露臉・AI 畫面短片","阿媽念錯咒語，豆子卻會跳？","18 萬次觀看・帶進 300 多位訂閱"],
   ["jXHklsCMKCg","小框講解","耶穌是抄荷魯斯的？","講師在小框裡講解，旁邊是畫面與字卡"],
