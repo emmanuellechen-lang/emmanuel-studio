@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 自媒體實戰課｜伊曼紐數位工作室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: course page inside the 伊曼紐數位工作室 site, same flow-painting palette and framed 2px ink lines
+   IDEA an editing timeline (CapCut-style) - the two days are one video project, playhead runs to your first short
+   PICTURE full-width timeline: ruler Day1 / homework week / Day2, six tracks of clips, red REC playhead, finished short at the end
+   COLOUR white ground, near-black ink, REC red #ff3b2f as accent field, track colours sky/sun/leaf/lilac; night #131114
+   TYPE Archivo 800 for numerals + Noto Sans TC 900/400
+   LAYOUT title + facts across top, timeline full-width beneath; phone: title, timeline (scrolls inside), facts, CTA */
+:root{color-scheme:light dark;--bg:light-dark(#F4F1F3,#15162B);--ink:light-dark(#1E2142,#F1EEF4);--mute:light-dark(#5C5873,#ADA8C2);--line:light-dark(#1E2142,#3C3E66);--soft:light-dark(#d9d3dc,#2c2e52);--panel:light-dark(#ffffff,#1E2040);--rec:#B5303A;--recink:light-dark(#B5303A,#EE6A6E);--t1:light-dark(#c7bdeb,#6a5cae);--t2:light-dark(#f0b9bd,#a23a44);--t3:light-dark(#a9bde6,#3b5596);--t4:light-dark(#d9c3e6,#7d4f96);--t5:light-dark(#f2cfb3,#a5603d);--t6:light-dark(#b8dbe3,#2f7a8a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.num{font-family:Archivo,"Noto Sans TC",sans-serif;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:900}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;margin-bottom:18px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.home{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}.home:hover{color:var(--recink)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;display:flex;align-items:center;gap:8px;text-decoration:none}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--rec);flex:none}
+.links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:0;background:var(--rec);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:28px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);overflow:hidden}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.facts span{font-size:17px;font-weight:700}
+.facts .price{grid-column:1/-1;background:var(--rec);color:#fff}
+.facts .price b{color:#ffe1dd}
+.facts .price span{font-size:clamp(26px,3vw,34px)}
+.facts .price s{font-size:15px;opacity:.85;margin-left:8px;font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--recink);margin-bottom:14px;font-size:15px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* timeline */
+.tl{background:var(--panel);border-radius:0;padding:16px;border:2px solid var(--line)}
+.tlscroll{overflow-x:auto}
+.tlin{min-width:760px;position:relative}
+.ruler,.track{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
+.ruler{font-size:13px;color:var(--mute);height:34px}
+.rbar{position:relative;height:100%;border-bottom:1px solid var(--soft)}
+.rbar span{position:absolute;top:6px;white-space:nowrap;font-weight:700}
+.rbar em{position:absolute;bottom:0;width:1px;height:8px;background:var(--mute)}
+.track{height:46px;border-bottom:1px dashed var(--soft)}
+.track>b{font-size:14px;font-weight:700}
+.lane{position:relative;height:34px}
+.clip{position:absolute;top:0;height:34px;border-radius:3px;padding:0 9px;display:flex;align-items:center;font-size:13px;font-weight:700;color:#141214;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-theme=dark] .clip{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .clip{color:#fff}}
+.hw{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--mute) 14%,transparent) 8px 9px);border-radius:6px}
+.hwlab{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:700;color:var(--mute);background:var(--panel);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--rec);left:86px;pointer-events:none;animation:play 9s ease-in-out infinite alternate}
+.ph::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:10px solid var(--rec)}
+@keyframes play{from{left:86px}to{left:calc(100% - 2px)}}
+.final{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.phone{width:54px;height:92px;border-radius:10px;background:#141214;padding:4px;flex:none;box-shadow:0 6px 0 -2px color-mix(in srgb,var(--ink) 18%,transparent)}
+.phone div{height:100%;border-radius:7px;background:linear-gradient(180deg,var(--t1),var(--t4) 60%,var(--rec));display:grid;place-items:center}
+.phone div::after{content:"";border:8px solid transparent;border-left:13px solid #fff;margin-left:8px}
+.final p{margin:0;font-weight:700}
+.final small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+/* sections */
+.alt{background:color-mix(in srgb,var(--t1) 22%,var(--bg))}
+.red{background:var(--rec);color:#fff}
+.red p{color:#fff}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.pillar{background:var(--panel);border:2px solid var(--line);border-radius:0;padding:22px}
+.pillar .sw{width:44px;height:14px;border-radius:5px;margin-bottom:14px}
+.pillar h3{font-size:24px;margin-bottom:8px}
+.pillar p{color:var(--mute);font-size:15.5px}
+.pillar .why{color:var(--ink);font-weight:700;font-size:15px;border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;margin:8px 0 34px}
+.ba .side b{display:block;font-size:15px;opacity:.85;font-weight:500}
+.ba .big{font-size:clamp(44px,7vw,84px);line-height:1}
+.ba .side small{font-size:17px;font-weight:700}
+.arrow{font-size:clamp(36px,5vw,60px);font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;border-top:2px solid rgba(255,255,255,.4);padding-top:24px}
+.stats div{font-size:15px}
+.stats .num{display:block;font-size:clamp(32px,4vw,46px);line-height:1.1}
+.note{font-size:13px;opacity:.85;margin-top:16px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);border-radius:0;padding:14px 16px;font-weight:500}
+.list li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--rec);margin-top:8px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.skills span{border:1.5px solid var(--line);padding:6px 14px;font-size:14px;background:var(--panel)}
+.days{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.day{border:2px solid var(--line);overflow:hidden;background:var(--panel)}
+.day header{background:var(--ink);color:var(--bg);padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day header h3{font-size:22px}
+.sched{list-style:none;margin:0;padding:8px 18px 16px}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.sched li:last-child{border:0}
+.sched .num{font-size:17px}
+.sched span{font-size:15.5px}
+.sched small{display:block;color:var(--mute);font-size:14px}
+.gap{border:2px dashed var(--mute);border-radius:0;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left}
+.gap h3{font-size:20px}
+.gap p{color:var(--mute);font-size:15px;margin:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.tool{border:2px solid var(--line);padding:16px;background:var(--panel)}
+.tool h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tool h3 em{font-style:normal;font-size:13px;color:var(--recink);font-weight:700;white-space:nowrap}
+.tool p{font-size:15px;color:var(--mute);margin:6px 0 0}
+.why2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.quote{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.35}
+.signup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.plan{border:2px solid var(--line);padding:22px;background:var(--panel)}
+.plan .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--soft);flex-wrap:wrap}
+.plan .row:last-child{border:0}
+.plan .row b{font-weight:500;color:var(--mute)}
+.plan .row span{font-weight:700;text-align:right}
+.plan .now{font-size:clamp(34px,4vw,46px);color:var(--recink)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px/1.4 inherit;font-family:inherit;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.out{display:none;border:2px solid var(--line);background:var(--panel);border-radius:0;padding:16px}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.6 inherit;font-family:inherit;margin:0 0 12px}
+.err{color:var(--recink);font-weight:700;font-size:15px;min-height:1em;margin:0}
+details{border-bottom:1px solid var(--soft);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mute)}
+footer{background:#1E2142;color:#F1EEF4}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;opacity:.85;font-size:15px}
+.vw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.vcard{border:2px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.vbox{position:relative;display:block;width:100%;aspect-ratio:9/16;background:#000;cursor:pointer;overflow:hidden;border:0;padding:0}
+.long .vbox{aspect-ratio:16/9}
+.vbox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.vbox:hover img{transform:scale(1.04)}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--rec);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.vbox .pl::after{content:"";position:absolute;left:25px;top:20px;border:12px solid transparent;border-left:19px solid #fff;border-right:0}
+.vmeta{padding:12px 14px 14px}
+.vmeta b{color:var(--recink);font-size:13px}
+.vmeta h3{font-size:16px;margin:4px 0 6px;font-family:"Noto Sans TC",sans-serif}
+.vmeta p{font-size:14px;color:var(--mute);margin:0}
+.vmeta a{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.vw{grid-template-columns:repeat(2,minmax(0,1fr))}.vw.long{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.who,.why2,.signup{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.home{order:3;width:100%}.ba{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:start}.two{grid-template-columns:minmax(0,1fr)}.facts span{font-size:16px}}
+/* ===== 溫暖親和版型 ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#F7F5EF;--ink:#30343A;--mute:#6B665F;--line:#E4DDD0;--soft:#ECE6DA;--panel:#FFFFFF;--rec:#8A2F3F;--recink:#8A2F3F;--gold:#B98A3E;--t1:#EBD9C6;--t2:#F2CFC6;--t3:#D6E3D3;--t4:#E7D6E2;--t5:#F4E2BE;--t6:#D3E2E6}
+body{font-size:18px;line-height:1.85;letter-spacing:.01em}
+h1,h2,h3{font-family:"Noto Sans TC",system-ui,sans-serif;letter-spacing:.01em}
+h1{font-weight:900;line-height:1.3}
+h2{color:var(--rec);font-weight:900}
+.num{font-family:"Noto Sans TC",system-ui,sans-serif;font-weight:900}
+nav{border-bottom:1px solid var(--line);background:rgba(247,245,239,.95)}
+.dot{background:var(--gold)}
+.btn{border-radius:999px;background:var(--rec);box-shadow:0 6px 18px rgba(138,47,63,.22)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(138,47,63,.28);filter:none}
+.btn.ghost{border:1.5px solid var(--rec);color:var(--rec);box-shadow:none;background:#fff}
+.status{color:var(--gold)}.status i{background:var(--gold)}
+.facts{background:none;border:0;gap:12px}
+.facts div{border-radius:16px;border:1px solid var(--line);box-shadow:0 6px 22px rgba(80,60,30,.06)}
+.facts .price{background:var(--rec)}
+.tl,.pillar,.day,.tool,.plan,.vcard,.list li,.out{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(80,60,30,.07);overflow:hidden}
+.gap{border-radius:18px;border:1.5px dashed var(--gold);background:#FFFCF6}
+.clip{border-radius:999px;box-shadow:none}
+.ph{background:var(--gold)}.ph::before{border-top-color:var(--gold)}
+.alt{background:#EFEAE0}
+.red{background:linear-gradient(135deg,#3A2B2F,#5A2B36);color:#FBF7F0}
+.red h2{color:#F3D9A4}
+.stats{border-top:1px solid rgba(243,217,164,.35)}
+.stats .num{color:#F3D9A4}
+.pillar h3{color:var(--rec)}
+.pillar .why{border-top:1px solid var(--line)}
+.list li::before{background:var(--gold)}
+.skills span{border:1px solid var(--line);border-radius:999px;background:#fff}
+.day header{background:var(--rec);color:#fff}
+.tool h3 em{color:var(--gold)}
+.vmeta b{color:var(--gold)}
+.vbox .pl{background:rgba(138,47,63,.92)}
+input,select,textarea{border-radius:12px;border:1px solid var(--line);background:#fff}
+.quote{color:var(--rec)}
+footer{background:#2F2A2B}
+.tch{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.tch img{width:100%;aspect-ratio:1;object-fit:cover;object-position:60% 30%;border-radius:50%;border:6px solid rgba(243,217,164,.55);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tch h3{font-size:26px;color:#F3D9A4;margin-bottom:12px}
+.creds{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.creds li{padding-left:22px;position:relative;font-size:16.5px}
+.creds li::before{content:"";position:absolute;left:0;top:.7em;width:9px;height:9px;border-radius:50%;background:#F3D9A4}
+.creds a{color:#F3D9A4}
+@media(max-width:700px){.tch{grid-template-columns:minmax(0,1fr)}.tch img{max-width:220px}}
+@media(prefers-reduced-motion:reduce){.ph,.status i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="home" href="index.html">← 伊曼紐數位工作室</a>
+  <a class="logo" href="#top"><i class="dot"></i>AI 自媒體實戰課</a>
+  <div class="links"><a href="#deadline">2/1 新規則</a><a href="#why">課程特色</a><a href="#teacher">講師</a><a href="#outline">兩天內容</a><a href="#tools">工具</a><a href="#faq">常見問題</a></div>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9G3SMaIULW79G8R6mq0i_CeJfWWRFILyfgNBfiyhueNEZEA/viewform" style="min-height:40px;padding:0 18px;font-size:15px">報名</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="status" id="status"><i></i><span>招生中</span></div>
+      <h1>兩天，做出你的 YouTube 頻道首發影片</h1>
+      <p class="lead">從找到你的頻道定位，到用 AI 寫腳本、生圖、做動畫、配音、剪輯。帶你的筆電來，講師在旁邊手把手帶，你不會卡住。還沒有頻道？課堂上幫你開通，趕在 2027/2/1 YouTube 營利門檻翻倍前起跑。</p>
+      <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9G3SMaIULW79G8R6mq0i_CeJfWWRFILyfgNBfiyhueNEZEA/viewform" id="ctaMain">我要報名</a><a class="btn ghost" href="#outline">看兩天怎麼上</a></div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+
+  <div class="tl" aria-label="兩天課程時間軸">
+    <div class="tlscroll"><div class="tlin" id="tl"></div></div>
+    <div class="final"><div class="phone" aria-hidden="true"><div></div></div><p>結業時，你手上有自己的頻道和第一支短影片<small>用上真正的技術和技巧，不是交作業用的樣品</small></p></div>
+  </div>
+</div></header>
+
+<section class="band" id="pain"><div class="wrap">
+  <h2>你是不是也這樣？</h2>
+  <ul class="list" style="grid-template-columns:repeat(auto-fit,minmax(16em,1fr))">
+    <li>想做 YouTube 好久了，卻一直沒有開始</li>
+    <li>一支影片剪三天，剪完就不想再剪第二支</li>
+    <li>不想露臉，覺得自己做不了自媒體</li>
+    <li>拍了三支就沒梗，不知道下一集要拍什麼</li>
+  </ul>
+</div></section>
+
+<section class="band red" id="deadline"><div class="wrap">
+  <h2>2027/2/1，YouTube 營利門檻全面翻倍</h2>
+  <div class="stats">
+    <div><span class="num" style="font-size:clamp(24px,3vw,36px)">4,000 → 8,000</span>小時｜長影片一年內的有效觀看時數</div>
+    <div><span class="num" style="font-size:clamp(24px,3vw,36px)">1,000萬 → 2,000萬</span>次｜Shorts 90 天內的觀看次數</div>
+    <div><span class="num" style="font-size:clamp(24px,3vw,36px)" id="cd">—</span>距離新規則上路</div>
+  </div>
+  <p style="margin-top:22px;font-weight:700;font-size:18px">這一梯的目標：2/1 之前，你有自己的頻道（還沒有的，課堂上幫你開通），並在兩天內做出你人生的第一支影片。</p>
+  <p class="note">新門檻適用於 2027/2/1 起送出的營利申請，訂閱 1,000 人的條件不變。資料來源：YouTube 官方公告。2/1 之後一樣可以報名，課程會持續開、持續更新。</p>
+</div></section>
+
+<section class="band alt" id="why"><div class="wrap">
+  <h2>不只教剪片，教你做一個能長久經營的頻道</h2>
+  <p style="color:var(--mute)">一般 AI 剪片課只教工具。這堂課有三根支柱，少一根都走不遠。</p>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band red" id="teacher"><div class="wrap">
+  <h2>講師親身走過這條路</h2>
+  <div class="tch">
+    <img src="th/freya.jpg" alt="Freya 老師" width="300" height="300">
+    <div>
+      <h3>Freya 老師（陳美維）</h3>
+      <ul class="creds">
+        <li>著有《高我喚醒我的 38 件事》（大大創意出版社）</li>
+        <li>法國史特拉斯堡 歐盟研究與國際關係碩士</li>
+        <li>擁有多種跨領域證照，包含 Microsoft AI-900、Google Ads 等</li>
+        <li>數位作品：<a href="https://cslexameditor.com">cslexameditor.com</a>（AI 華語考卷出題工具）</li>
+        <li>數位作品：水松千樹之森露營區網站與後台架設</li>
+        <li>經營 YouTube《回到主懷》等多個頻道</li>
+      </ul>
+    </div>
+  </div>
+  <p>講師陳美維（Freya Chen）自學 AI 後，幫客戶架過網站、寫過軟體程式，但最想做的一直是自媒體創作。以前最怕拍片和剪片，後來自己研究出一套 AI 工作流程，在 2026/10/5 開了 YouTube 頻道《回到主懷》。</p>
+  <div class="ba">
+    <div class="side"><b>以前</b><span class="num big">3 天</span><small>剪好 1 支 15–20 分鐘的影片</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="side"><b>現在</b><span class="num big">3 天 5 支</span><small>剪好備著，慢慢發</small></div>
+  </div>
+  <div class="stats">
+    <div><span class="num">43 天</span>訂閱破千（10/5 開台，11/17 破千），走深度內容，不追爆款</div>
+    <div><span class="num">18 萬</span>單支 Shorts《阿媽念錯咒語》觀看次數，不露臉、全 AI 畫面</div>
+    <div><span class="num">60+</span>兩個月做出的影片數，長片常到 30 分鐘</div>
+    <div><span class="num" id="monet">已達門檻</span><span id="monetTxt">YouTube 營利門檻，2026/11/28 送出申請</span></div>
+  </div>
+  <p class="note">數據為《回到主懷》頻道 2026 年 11 月的實際成績。</p>
+</div></section>
+
+<section class="band alt" id="types"><div class="wrap">
+  <h2>看講師的作品：每一種，都可以是你的頻道</h2>
+  <p style="color:var(--mute);margin-bottom:22px">露臉的、不露臉的、小框講解的、長片剪短片的，每一種都是講師自己做過、自己踩過坑的。點影片就能到 YouTube 觀看，挑一種最適合你的。</p>
+  <h3 style="margin-bottom:12px">短影片 Shorts</h3>
+  <div class="vw" id="vShorts"></div>
+  <h3 style="margin-bottom:12px">長影片</h3>
+  <div class="vw long" id="vLong"></div>
+
+</div></section>
+
+<section class="band"><div class="wrap who">
+  <div>
+    <h2>這堂課適合你，如果你是</h2>
+    <ul class="list" id="fit"></ul>
+  </div>
+  <div>
+    <h2>講師一路自學會的事，課堂上都會用到</h2>
+    <p style="color:var(--mute)">這些不是從課本抄來的，是做了 60 多支影片一個一個踩坑踩出來的。</p>
+    <div class="skills" id="skills"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="outline"><div class="wrap">
+  <h2>兩天怎麼上</h2>
+  <p style="color:var(--mute);margin-bottom:22px">兩天中間隔一週，讓你回家把作業做完，第二天帶著問題回來。每天 <span id="hours">10:00–19:00</span>，中午休息一小時。</p>
+  <div class="days" id="days"></div>
+  <p class="note" style="color:var(--mute)">實際進度會依當梯學員的程度調整，目標不變：每個人都做完自己的短影片。</p>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <h2>會用到的工具</h2>
+  <p style="color:var(--mute);margin-bottom:22px">有些工具要付費，但方法學會了，用免費額度也能練。上課前不用先買任何東西。</p>
+  <div class="tools" id="toolList"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap why2">
+  <p class="quote">錄影課解決不了「怕」。卡在第三步沒人救，大部分人就放棄了。</p>
+  <div>
+    <h2 style="font-size:clamp(24px,2.8vw,32px)">實體為主，外地也能線上</h2>
+    <p>很多人多年沒碰電腦，或第一次碰 AI，心裡會怕。實體課的價值，就是旁邊有一個人陪著你，讓你放心、不怕，把卡住的地方突破。</p>
+    <p>所以請帶你自己的筆電來。在自己的電腦上裝好、做過一次，回家才做得下去。</p>
+    <p>人在外地、真的沒辦法到現場？也可以用 Zoom 線上一起加入，和現場同步上課，卡住時一樣可以分享螢幕讓講師幫你看。報名時選「線上參加（Zoom）」，或先私訊講師。這堂課最值錢的，就是幫你直接跳過新手摸索的撞牆期。</p>
+  </div>
+</div></section>
+
+<section class="band" id="signup"><div class="wrap signup">
+  <div>
+    <h2>報名</h2>
+    <div class="plan" id="plan"></div>
+    <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd9G3SMaIULW79G8R6mq0i_CeJfWWRFILyfgNBfiyhueNEZEA/viewform">填寫報名表（Google 表單）</a></div>
+    <p class="note" style="color:var(--mute)">填完表單，講師會用 LINE 聯絡你繳費與上課資訊。習慣用 LINE 的朋友，也可以用右邊的表格產生訊息直接私訊 @ananda4567。</p>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="fName">姓名<input id="fName" autocomplete="name" required></label>
+        <label for="fContact">手機或 LINE ID<input id="fContact" required></label>
+      </div>
+      <label for="fClass">想上的班別<select id="fClass"></select></label>
+      <label for="fMode">上課方式<select id="fMode"><option>現場上課（台中）</option><option>線上參加（Zoom）</option></select></label>
+      <label for="fLevel">你現在的電腦程度<select id="fLevel"><option>很久沒碰電腦，有點怕</option><option>會上網、會用 Office</option><option>用過 ChatGPT 或其他 AI</option><option>已經有頻道，想提升產量</option></select></label>
+      <label for="fNote">想做什麼樣的頻道？（可以先空著）<textarea id="fNote"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">產生報名訊息</button>
+    </form>
+    <div class="out" id="out" aria-live="polite">
+      <pre id="msg"></pre>
+      <div class="cta" style="margin-top:0"><button class="btn" id="copy" type="button">複製訊息</button><a class="btn ghost" id="sendLink" href="#" target="_blank" rel="noopener">前往報名</a></div>
+      <p class="note" id="sendTip" style="color:var(--mute)"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap">
+  <h2>常見問題</h2>
+  <div id="faqList"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>AI 自媒體實戰課</b><p>伊曼紐數位工作室 Emmanuel Digital・講師 陳美維 Freya Chen</p><p><a href="index.html">回工作室首頁</a></p></div>
+  <p id="footContact"></p>
+</div></footer>
+
+<script>
+{
+/* ====== 每一梯只要改這裡 ====== */
+const COURSE = {
+  cohort: "第一梯",
+  days: ["2026-12-12", "2026-12-19"],      // 上課日期
+  hours: "10:00–19:00",
+  place: "台中（地點報名後通知）",
+  earlyPrice: 9800,
+  days2: ["2027-01-08", "2027-01-15"],     // 第二梯日期
+  earlyUntil: "2026-12-05",                // 早鳥截止日（含當天）
+  price: 12800,
+  weekdayMin: 4,                            // 平日班湊滿幾人開班
+  signupUrl: "https://line.me/R/ti/p/@ananda4567", // 報名表或 LINE 連結
+  contact: "LINE：@ananda4567",                              // 顯示在頁尾的聯絡方式
+  monetized: true                          // YouTube 營利審核通過後改成 true
+};
+/* ============================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wk = "日一二三四五六";
+const D = s => new Date(s + "T00:00:00+08:00");
+const md = s => { const d = D(s); return `${d.getMonth()+1}/${d.getDate()}（${wk[d.getDay()]}）`; };
+const money = n => "NT$" + n.toLocaleString("en-US");
+const now = new Date();
+const endOf = s => new Date(D(s).getTime() + 864e5);
+const early = now < endOf(COURSE.earlyUntil);
+const started = now >= D(COURSE.days[0]);
+const over = now >= endOf(COURSE.days[COURSE.days.length-1]);
+const daysLeft = Math.ceil((endOf(COURSE.earlyUntil) - now) / 864e5);
+
+const st = $("status").querySelector("span");
+st.textContent = over ? "本梯已結班・下一梯開放預約" : started ? `${COURSE.cohort}上課中・可預約下一梯` : early ? `${COURSE.cohort}招生中・早鳥倒數 ${daysLeft} 天` : `${COURSE.cohort}招生中`;
+if (over || started) $("ctaMain").textContent = "預約下一梯";
+
+const nowPrice = (!over && !started && early) ? COURSE.earlyPrice : COURSE.price;
+$("facts").innerHTML = [
+  ["第一梯", over ? "已結班" : COURSE.days.map(md).join("、")],
+  ["第二梯", COURSE.days2.map(md).join("、")],
+  ["每天", COURSE.hours + "，午休一小時"],
+  ["上課方式", "台中實體・外地 Zoom 線上"],
+  ["平日班", `湊滿 ${COURSE.weekdayMin} 人開班`],
+  ["這一梯目標", "2/1 前開好頻道"]
+].map(([b,s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("") +
+  `<div class="price"><b>${nowPrice === COURSE.earlyPrice ? `早鳥價・${esc(md(COURSE.earlyUntil))}前報名` : "課程費用・兩天"}</b><span class="num">${money(nowPrice)}</span>${nowPrice === COURSE.earlyPrice ? `<s>原價 ${money(COURSE.price)}</s>` : ""}</div>`;
+$("hours").textContent = COURSE.hours;
+{ const cdDays = Math.ceil((D("2027-02-01") - now) / 864e5); $("cd").textContent = cdDays > 0 ? cdDays + " 天" : "已上路"; }
+const TH = {"DgxkiNLRjbk":"ama","jXHklsCMKCg":"horus","v9kxfdEj-18":"control","NG36-dar-7w":"shufei","KmdaIUmMwxE":"gonggong","38mjXVzw3gM":"ai","tWP5KmquWWg":"buddha","0Vwtc0Lw6B4":"jesus"};
+const vcard = ([id,type,title,stat]) => `<a class="vcard" href="https://www.youtube.com/watch?v=${id}" style="text-decoration:none;color:inherit"><span class="vbox" aria-hidden="true"><img loading="lazy" src="th/${TH[id]}.jpg" alt=""><span class="pl"></span></span><span class="vmeta" style="display:block"><b>${esc(type)}</b><h3>${esc(title)}</h3><p>${esc(stat)}</p><span style="font-size:13px;color:var(--rec);font-weight:700">→ 點一下，到 YouTube 觀看</span></span></a>`;
+$("vShorts").innerHTML = [
+  ["DgxkiNLRjbk","不露臉・AI 畫面短片","阿媽念錯咒語，豆子卻會跳？","18 萬次觀看・帶進 300 多位訂閱"],
+  ["jXHklsCMKCg","小框講解","耶穌是抄荷魯斯的？","講師在小框裡講解，旁邊是畫面與字卡"],
+  ["v9kxfdEj-18","長片剪短片","宗教確實常被拿來控制人","從長片挑出精彩段落，一支變好幾支"],
+  ["NG36-dar-7w","全 AI 動畫・對嘴","後宮最美是誰？痟淑妃一開口皇上就酥了","貓咪對嘴講台語，聲音是講師自己配的"],
+  ["KmdaIUmMwxE","全 AI 動畫・對嘴","宮裡三十年沒怕過什麼…看到電腦就腿軟","喵公公想學 AI 做影片，說出新手的怕"]
+].map(vcard).join("");
+$("vLong").innerHTML = [
+  ["38mjXVzw3gM","露臉對談","我問 AI 如果是人，會選擇哪一個宗教？","3.4 萬次觀看・300 多則留言"],
+  ["tWP5KmquWWg","不露臉長片","基督教裡，竟然藏著一個最像佛教的信仰？","31 分鐘深度主題・破萬觀看"],
+  ["0Vwtc0Lw6B4","電影解析長片","耶穌只是古代神話的翻版？","從電影《異端》切入・1.2 萬次觀看"]
+].map(vcard).join("");
+
+
+if (COURSE.monetized) { $("monet").textContent = "已通過"; $("monetTxt").textContent = "YouTube 營利審核，2026/10/5 開台，11 月底通過"; }
+
+/* timeline: positions in % of lane */
+const ruler = [[0,"Day 1  10:00"],[20,"13:00"],[38,"19:00"],[50,"作業週"],[62,"Day 2  10:00"],[82,"13:00"],[100,"19:00"]];
+const tracks = [
+  ["定位","--t1",[[0,14,"找到你的頻道主題"],[62,8,"定位回顧"]]],
+  ["腳本","--t2",[[12,13,"用 Claude 寫腳本"],[40,20,null],[64,9,"改稿"]]],
+  ["畫面","--t3",[[23,15,"AI 生圖・分鏡"]]],
+  ["動畫","--t4",[[72,13,"圖片動起來"]]],
+  ["配音","--t5",[[30,8,"AI 配音"],[80,8,"克隆聲音"]]],
+  ["剪輯","--t6",[[86,14,"剪成短影片"]]]
+];
+$("tl").innerHTML =
+  `<div class="ruler"><span></span><div class="rbar">${ruler.map(([x,t]) => `<em style="left:${x}%"></em><span style="left:${x}%;transform:translateX(${x===100?"-100%":x===50?"-50%":"4px"})">${esc(t)}</span>`).join("")}</div></div>` +
+  tracks.map(([n,c,cl]) => `<div class="track"><b>${esc(n)}</b><div class="lane">${cl.map(([x,w,t]) => t ? `<div class="clip" style="left:${x}%;width:${w}%;background:var(${c})">${esc(t)}</div>` : "").join("")}${n==="定位" ? `<div class="hw" style="left:39%;width:22%;top:-6px;bottom:-${46*5+6}px"></div>` : ""}</div></div>`).join("") +
+  `<div class="hwlab" style="left:calc(86px + (100% - 86px)*.5);top:56%">回家做作業・有問題隨時問</div><div class="ph" aria-hidden="true"></div>`;
+
+$("pillars").innerHTML = [
+  ["定位","--t1","找出你真正適合、能長久做下去的頻道與主題。","講師過去帶過很多人認識自己的強項，一般 AI 剪片課沒有這一塊。"],
+  ["技術","--t3","用 AI 把繁瑣的影片流程變簡單：腳本、生圖、動畫、配音、剪輯。","是講師自己研究出來的流程，有《回到主懷》的成績佐證。"],
+  ["陪伴","--t5","手把手 coach，你卡住的時候，有人帶著你突破。","這是錄影課、數位課做不到的部分。"]
+].map(([h,c,p,w]) => `<div class="pillar"><div class="sw" style="background:var(${c})"></div><h3>${h}</h3><p>${p}</p><p class="why">${w}</p></div>`).join("");
+
+$("fit").innerHTML = ["想開始做 YouTube，卻被剪片卡住的人","已經有頻道，但產量上不去、做得很累的人","想做有深度的內容，不想追爆款的人","對電腦或 AI 有恐懼、很久沒碰的人（從零教起）"].map(t => `<li>${t}</li>`).join("");
+$("skills").innerHTML = ["克隆自己的聲音","更細膩的 AI 動畫","寫程式改字幕","選題與做系列","用 AI agent 剪片","用手機遙控電腦工作","面對敵意留言"].map(t => `<span>${t}</span>`).join("");
+
+const day = (title, date, rows) => `<article class="day"><header><h3>${title}</h3><span class="num">${esc(date)}</span></header><ol class="sched">${rows.map(([t,a,b]) => `<li><span class="num">${t}</span><span>${a}<small>${b}</small></span></li>`).join("")}</ol></article>`;
+const d1 = over ? "" : md(COURSE.days[0]), d2 = over ? "" : md(COURSE.days[1]);
+$("days").innerHTML =
+  day("Day 1　定位與素材", d1, [
+    ["10:00","找到你的頻道定位","你的強項、想說的話、能做很久的主題與系列"],
+    ["11:30","開通你的頻道","還沒有頻道的人當場開通，名稱、頭像、簡介用 AI 一起做"],
+    ["13:00","午休",""],
+    ["14:00","用 Claude 寫腳本","把你的想法變成能錄、能念的稿子"],
+    ["15:30","AI 生圖與分鏡","不露臉也能做出好看的畫面"],
+    ["17:30","AI 配音初體驗","聽到自己的稿子被念出來"]
+  ]) +
+  `<div class="gap"><h3>中間一週：回家做作業</h3><p>完成自己的腳本和畫面素材。卡住了可以發問，第二天帶著問題回來，一起解決。</p></div>` +
+  day("Day 2　動起來、剪出來", d2, [
+    ["10:00","作業檢討與修稿","每個人的腳本一起看過"],
+    ["11:00","讓圖片動起來","AI 動畫的提示詞怎麼寫"],
+    ["13:00","午休",""],
+    ["14:00","克隆你自己的聲音","用自己的聲音配旁白"],
+    ["15:30","剪輯、字幕、配樂","用 CapCut 和 AI 把素材剪成片"],
+    ["17:30","完成你的第一支短影片","上傳、標題、說明欄，一次學會"]
+  ]);
+
+$("toolList").innerHTML = [
+  ["Claude","主力","寫腳本、規劃系列、幫你操作電腦剪片。講師認為目前最好用的 AI。"],
+  ["ChatGPT・Gemini","搭配","生圖、找資料、當第二個意見。"],
+  ["CapCut","剪輯","剪片、上字幕、配樂，新手最容易上手的剪輯軟體。"],
+  ["ElevenLabs","配音","AI 配音，也能克隆你自己的聲音。"],
+  ["Google Flow・fal.ai","動畫","讓圖片動起來，做出 AI 動畫。"],
+  ["RunPod","進階","租雲端顯示卡跑更細膩的動畫，學有餘力再碰。"]
+].map(([h,e,p]) => `<div class="tool"><h3>${h}<em>${e}</em></h3><p>${p}</p></div>`).join("");
+
+/* plan + form */
+const rows = [
+  ["第一梯", over ? "已結班" : COURSE.days.map(md).join("、")],
+  ["第二梯", COURSE.days2.map(md).join("、")],
+  ["時間", COURSE.hours + "（午休一小時）"],
+  ["地點", COURSE.place],
+  ["上課方式", "台中實體為主，外地可用 Zoom 線上參加"],
+  ["平日班", `湊滿 ${COURSE.weekdayMin} 人開班，時間另議`],
+  ["結業成果", "你自己的頻道＋第一支短影片"]
+];
+$("plan").innerHTML = `<div class="row" style="align-items:baseline"><b>${nowPrice === COURSE.earlyPrice ? `早鳥價（${esc(md(COURSE.earlyUntil))}前）` : "課程費用"}</b><span class="num now">${money(nowPrice)}</span></div>` +
+  (nowPrice === COURSE.earlyPrice ? `<div class="row"><b>原價</b><span class="num">${money(COURSE.price)}</span></div>` : "") +
+  rows.map(([b,s]) => `<div class="row"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+const opts = [...((over || started) ? [] : [`第一梯 ${COURSE.days.map(md).join("、")}`]), `第二梯 ${COURSE.days2.map(md).join("、")}`, "平日班（湊滿 " + COURSE.weekdayMin + " 人開班）"];
+$("fClass").innerHTML = opts.map(o => `<option>${esc(o)}</option>`).join("");
+
+const link = $("sendLink");
+if (COURSE.signupUrl) { link.href = COURSE.signupUrl; $("sendTip").textContent = "按「複製訊息」，再到 LINE（@ananda4567）貼上送出，講師會回覆你繳費與上課資訊。"; }
+else { link.style.display = "none"; $("sendTip").textContent = "按「複製訊息」，私訊傳給講師，講師會回覆你繳費與上課資訊。"; }
+$("footContact").textContent = COURSE.contact || "報名或詢問請私訊講師";
+
+try { const saved = JSON.parse(localStorage.getItem("aisignup") || "{}"); for (const k in saved) if ($(k)) $(k).value = saved[k]; } catch (e) {}
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  if (!v("fName") || !v("fContact")) { $("err").textContent = "請填姓名和聯絡方式"; return; }
+  $("err").textContent = "";
+  try { localStorage.setItem("aisignup", JSON.stringify({fName:v("fName"),fContact:v("fContact"),fNote:v("fNote")})); } catch (e) {}
+  $("msg").textContent = `您好，我想報名「AI 自媒體實戰課」\n姓名：${v("fName")}\n聯絡：${v("fContact")}\n班別：${v("fClass")}\n上課方式：${v("fMode")}\n電腦程度：${v("fLevel")}` + (v("fNote") ? `\n想做的頻道：${v("fNote")}` : "") + `\n費用：${money(nowPrice)}`;
+  $("out").classList.add("show");
+  $("out").scrollIntoView({block:"nearest"});
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("msg").textContent); $("copy").textContent = "已複製"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("msg")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copy").textContent = "已選取，請按複製"; }
+  setTimeout(() => $("copy").textContent = "複製訊息", 2500);
+});
+
+$("faqList").innerHTML = [
+  ["我還沒有 YouTube 頻道，可以嗎？","可以。第一天課堂上就幫你開通，頻道名稱、頭像、簡介用 AI 一起做好。"],
+  ["不能到現場，可以線上上課嗎？","可以。人在外地、真的沒辦法到現場的朋友，用 Zoom 線上和現場同步上課，卡住時可以分享螢幕讓講師幫你看。報名時選「線上參加（Zoom）」，或先私訊講師。上課前會用 LINE 傳 Zoom 連結給你。"],
+  ["2/1 之後還能報名嗎？","可以。這門課會持續開、持續更新。只是想搶在新門檻上路前起跑，現在就是最好的時間點。"],
+  ["我完全不會電腦，跟得上嗎？","可以。這堂課就是為怕電腦、很久沒碰的人設計的，從開機、裝軟體教起，卡住時講師就在旁邊。"],
+  ["一定要露臉嗎？","不用。講師自己的頻道大部分影片都不露臉，用動畫和圖片剪輯完成，課堂上就教這套做法。"],
+  ["上課前要先買付費工具嗎？","不用。有些工具要付費，課堂上會說明哪些值得買、哪些用免費額度就夠，方法學會了才決定。"],
+  ["要準備什麼？","你自己的筆電（Windows 或 Mac 都可以）和充電器。手機也帶著，有些步驟會用到。"],
+  ["兩天中間為什麼隔一週？","讓你回家把自己的腳本和素材做出來。真正動手做過，第二天才有問題可以問，學到的才是你自己的。"],
+  ["平日班怎麼開？",`湊滿 ${COURSE.weekdayMin} 人就開班，時間大家一起討論。報名時班別選「平日班」即可。`],
+  ["上完課能做出什麼？","每個人都做出自己的第一支短影片，而且用上真正的技術和技巧：AI 腳本、生圖、動畫、配音、剪輯。"]
+].map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
