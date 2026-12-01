@@ -390,6 +390,7 @@ const COURSE = {
   place: "台中（地點報名後通知）",
   earlyPrice: 9800,
   days2: ["2027-01-08", "2027-01-15"],     // 第二梯日期
+  daysWk: ["2026-12-07", "2026-12-14"],    // 平日班（週一）日期
   earlyUntil: "2026-12-05",                // 早鳥截止日（含當天）
   price: 12800,
   weekdayMin: 4,                            // 平日班湊滿幾人開班
@@ -422,7 +423,7 @@ $("facts").innerHTML = [
   ["第二梯", COURSE.days2.map(md).join("、")],
   ["每天", COURSE.hours + "，午休一小時"],
   ["上課方式", "台中實體・外地 Zoom 線上"],
-  ["平日班", `湊滿 ${COURSE.weekdayMin} 人開班`],
+  ["平日班", `${COURSE.daysWk.map(md).join("、")}・湊滿 ${COURSE.weekdayMin} 人開班`],
   ["這一梯目標", "2/1 前開好頻道"]
 ].map(([b,s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("") +
   `<div class="price"><b>${nowPrice === COURSE.earlyPrice ? `早鳥價・${esc(md(COURSE.earlyUntil))}前報名` : "課程費用・兩天"}</b><span class="num">${money(nowPrice)}</span>${nowPrice === COURSE.earlyPrice ? `<s>原價 ${money(COURSE.price)}</s>` : ""}</div>`;
@@ -507,14 +508,14 @@ const rows = [
   ["時間", COURSE.hours + "（午休一小時）"],
   ["地點", COURSE.place],
   ["上課方式", "台中實體為主，外地可用 Zoom 線上參加"],
-  ["平日班", `湊滿 ${COURSE.weekdayMin} 人開班，時間另議`],
+  ["平日班", `${COURSE.daysWk.map(md).join("、")}（湊滿 ${COURSE.weekdayMin} 人開班）`],
   ["結業成果", "你自己的頻道＋第一支短影片"]
 ];
 $("plan").innerHTML = `<div class="row" style="align-items:baseline"><b>${nowPrice === COURSE.earlyPrice ? `早鳥價（${esc(md(COURSE.earlyUntil))}前）` : "課程費用"}</b><span class="num now">${money(nowPrice)}</span></div>` +
   (nowPrice === COURSE.earlyPrice ? `<div class="row"><b>原價</b><span class="num">${money(COURSE.price)}</span></div>` : "") +
   rows.map(([b,s]) => `<div class="row"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 
-const opts = [...((over || started) ? [] : [`第一梯 ${COURSE.days.map(md).join("、")}`]), `第二梯 ${COURSE.days2.map(md).join("、")}`, "平日班（湊滿 " + COURSE.weekdayMin + " 人開班）"];
+const opts = [...((over || started) ? [] : [`第一梯 ${COURSE.days.map(md).join("、")}`]), `第二梯 ${COURSE.days2.map(md).join("、")}`, "平日班 " + COURSE.daysWk.map(md).join("、") + "（湊滿 " + COURSE.weekdayMin + " 人開班）"];
 $("fClass").innerHTML = opts.map(o => `<option>${esc(o)}</option>`).join("");
 
 const link = $("sendLink");
