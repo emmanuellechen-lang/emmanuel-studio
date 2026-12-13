@@ -385,15 +385,14 @@ footer{background:#2F2A2B}
 /* ====== 每一梯只要改這裡 ====== */
 const COURSE = {
   cohort: "第一梯",
-  days: ["2026-12-12", "2026-12-19"],      // 上課日期
+  days: ["2026-12-15", "2026-12-21"],      // 上課日期
   hours: "10:00–19:00",
   place: "台中（地點報名後通知）",
   earlyPrice: 9800,
   days2: ["2027-01-06", "2027-01-13"],     // 第二梯日期
-  daysWk: ["2026-12-07", "2026-12-14"],    // 平日班（週一）日期
   earlyUntil: "2026-12-05",                // 早鳥截止日（含當天）
   price: 12800,
-  weekdayMin: 4,                            // 平日班湊滿幾人開班
+  otherMin: 4,                              // 其他日期湊滿幾人開班
   signupUrl: "https://line.me/R/ti/p/@ananda4567", // 報名表或 LINE 連結
   contact: "LINE：@ananda4567",                              // 顯示在頁尾的聯絡方式
   monetized: true                          // YouTube 營利審核通過後改成 true
@@ -423,7 +422,7 @@ $("facts").innerHTML = [
   ["第二梯", COURSE.days2.map(md).join("、")],
   ["每天", COURSE.hours + "，午休一小時"],
   ["上課方式", "台中實體・外地 Zoom 線上"],
-  ["平日班", `${COURSE.daysWk.map(md).join("、")}・湊滿 ${COURSE.weekdayMin} 人開班`],
+  ["其他日期", `填表告訴講師・湊滿 ${COURSE.otherMin} 人開班`],
   ["這一梯目標", "2/1 前開好頻道"]
 ].map(([b,s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("") +
   `<div class="price"><b>${nowPrice === COURSE.earlyPrice ? `早鳥價・${esc(md(COURSE.earlyUntil))}前報名` : "課程費用・兩天"}</b><span class="num">${money(nowPrice)}</span>${nowPrice === COURSE.earlyPrice ? `<s>原價 ${money(COURSE.price)}</s>` : ""}</div>`;
@@ -508,14 +507,14 @@ const rows = [
   ["時間", COURSE.hours + "（午休一小時）"],
   ["地點", COURSE.place],
   ["上課方式", "台中實體為主，外地可用 Zoom 線上參加"],
-  ["平日班", `${COURSE.daysWk.map(md).join("、")}（湊滿 ${COURSE.weekdayMin} 人開班）`],
+  ["其他日期", `報名時填你方便的日子（湊滿 ${COURSE.otherMin} 人開班）`],
   ["結業成果", "你自己的頻道＋第一支短影片"]
 ];
 $("plan").innerHTML = `<div class="row" style="align-items:baseline"><b>${nowPrice === COURSE.earlyPrice ? `早鳥價（${esc(md(COURSE.earlyUntil))}前）` : "課程費用"}</b><span class="num now">${money(nowPrice)}</span></div>` +
   (nowPrice === COURSE.earlyPrice ? `<div class="row"><b>原價</b><span class="num">${money(COURSE.price)}</span></div>` : "") +
   rows.map(([b,s]) => `<div class="row"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 
-const opts = [...((over || started) ? [] : [`第一梯 ${COURSE.days.map(md).join("、")}`]), `第二梯 ${COURSE.days2.map(md).join("、")}`, "平日班 " + COURSE.daysWk.map(md).join("、") + "（湊滿 " + COURSE.weekdayMin + " 人開班）"];
+const opts = [...((over || started) ? [] : [`第一梯 ${COURSE.days.map(md).join("、")}`]), `第二梯 ${COURSE.days2.map(md).join("、")}`, "其他日期（請在備註寫你方便的日子）"];
 $("fClass").innerHTML = opts.map(o => `<option>${esc(o)}</option>`).join("");
 
 const link = $("sendLink");
@@ -550,7 +549,7 @@ $("faqList").innerHTML = [
   ["上課前要先買付費工具嗎？","不用。有些工具要付費，課堂上會說明哪些值得買、哪些用免費額度就夠，方法學會了才決定。"],
   ["要準備什麼？","你自己的筆電（Windows 或 Mac 都可以）和充電器。手機也帶著，有些步驟會用到。"],
   ["兩天中間為什麼隔一週？","讓你回家把自己的腳本和素材做出來。真正動手做過，第二天才有問題可以問，學到的才是你自己的。"],
-  ["平日班怎麼開？",`湊滿 ${COURSE.weekdayMin} 人就開班，時間大家一起討論。報名時班別選「平日班」即可。`],
+  ["兩梯的日期我都不行，怎麼辦？",`報名表班別選「其他日期」，寫下你方便的日子。同一段時間湊滿 ${COURSE.otherMin} 人就加開一班。`],
   ["上完課能做出什麼？","每個人都做出自己的第一支短影片，而且用上真正的技術和技巧：AI 腳本、生圖、動畫、配音、剪輯。"]
 ].map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 }
